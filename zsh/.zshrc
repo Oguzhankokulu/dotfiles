@@ -1,3 +1,13 @@
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+
+setopt APPEND_HISTORY
+setopt INC_APPEND_HISTORY
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+
 # Created by newuser for 5.9
 
 # Enable completion
@@ -32,14 +42,32 @@ fastfetch() {
         RANDOM_LOGO=$(find "$LOGO_DIR" -type f | shuf -n 1)
     fi
 
-    # 3. Run Fastfetch with the logo
+    # 3. Run Fastfetch with the logo AND the custom layout
     if [ -n "$RANDOM_LOGO" ] && [ -f "$RANDOM_LOGO" ]; then
-        # 'command' prevents the function from calling itself recursively
-        command fastfetch --logo "$RANDOM_LOGO" --logo-type file --logo-color-1 red --logo-color-2 white
+        # Added --config to point to your layout file
+        command fastfetch --config "$HOME/.config/fastfetch/layout.jsonc" --logo "$RANDOM_LOGO" --logo-type file --logo-color-1 red --logo-color-2 white
     else
-        command fastfetch
+        # Fallback if no logo found
+        command fastfetch --config "$HOME/.config/fastfetch/layout.jsonc"
     fi
 }
 
 # Run this function once on terminal startup
 fastfetch
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/home/oguzhan/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/home/oguzhan/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "/home/oguzhan/miniconda3/etc/profile.d/conda.sh"
+    else
+        export PATH="/home/oguzhan/miniconda3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+
+export PATH="$HOME/.local/bin:$PATH"
