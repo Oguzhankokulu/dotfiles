@@ -15,73 +15,54 @@ This setup uses **GNOME** with **PaperWM**, **Kitty** terminal, and **Zsh**.
 * **Theme:** Colloid GTK & Icons
 * **Apps:** Vencord (Discord), Spicetify (Spotify)
 
-## Prerequisites
+## Restore After a Fresh Install
 
-Before installing, ensure you have the necessary tools:
-
-```bash
-# 1. Install GNU Stow and Git
-sudo apt update
-sudo apt install git stow
-
-# 2. Install Zsh (if you haven't already)
-sudo apt install zsh
-chsh -s $(which zsh)
-
-# 3. Install Kitty
-sudo apt install kitty
-```
-
-## Installation
-1. Clone the Repository
-
-Clone this repo into your home directory (do not clone it directly into ~, keep it in a subfolder):
+On a new Ubuntu with GNOME, open a terminal and run:
 
 ```bash
-git clone [https://github.com/YOUR_USERNAME/dotfiles.git](https://github.com/YOUR_USERNAME/dotfiles.git) ~/dotfiles
-cd ~/dotfiles
+sudo apt install -y git
+git clone https://github.com/Oguzhankokulu/dotfiles.git ~/dotfiles
+~/dotfiles/install.sh
 ```
 
-2. Apply Configs (Stow)
+It asks for your password, and whether to install your other apps as well. When it is done, log out and back in.
 
-Use GNU Stow to create symlinks for your configurations. This will link the files in this folder to your actual home directory.
+`install.sh` puts back:
+* the terminal, shell, fonts, theme and icons
+* the GNOME extensions, downloaded in the version that fits your GNOME
+* the GNOME settings, keyboard shortcuts, extension settings and wallpaper
+* the weekly backup
+
+It is safe to run again. Files it would replace are moved to `~/dotfiles-replaced-<date>` first. To run only some steps, name them: `./install.sh files settings`. The steps are `packages`, `files`, `fonts`, `extensions`, `settings`, `timer` and `apps`.
+
+### Left to do by hand
+
+* Run `gh auth login`, so that the weekly backup can upload again.
+* Install the apps that are not in Ubuntu's archive. `install.sh` lists them at the end.
+* Install [Spicetify](https://spicetify.app) and [Vencord](https://vencord.dev). Their settings are already in place.
+* Copy the Obsidian settings into your vault: `cp -r ~/dotfiles/backup-misc/.obsidian /path/to/vault/`
+* Put back `~/.secrets.zsh`, SSH keys and other private files from your own backup. They are never stored here.
+
+## Weekly Backup
+
+`backup.sh` runs every Sunday at 20:00, or after the next login if the computer was off. It saves the settings, the lists of extensions and apps, and a few config files to `backup/`, then commits and pushes them.
 
 ```bash
-# Link core configs
-stow zsh
-stow kitty
-stow fastfetch
-
-# Link app configs
-stow vencord
-stow spicetify
-
-# Link themes and icons
-stow ui
-
-# Link GNOME extensions (PaperWM, etc.)
-stow gnome-extensions
+./backup.sh                                       # back up now
+./backup.sh --no-push                             # save only, to look at the result first
+systemctl --user list-timers dotfiles-backup.timer  # when it runs next
+journalctl --user -u dotfiles-backup              # what happened last time
 ```
 
-Note: If you get a conflict error, it means a default config file already exists. Back it up or delete it, then run stow again.
+This repository is public, so:
+* `lib/filter_settings.py` saves only a fixed list of settings. Histories, locations and window titles are left out.
+* `lib/check_private.py` looks for passwords, tokens, keys and email addresses before every upload. If it finds any, nothing is uploaded and a notification names the file.
 
-3. Restore System Settings (GTK Theme & PaperWM)
+## Structure
 
-GNOME settings (like the Colloid theme, PaperWM keybinds, and hidden dock settings) are stored in the dconf database, not files. To restore them:
-
-```bash
-# Load the settings from the backup file
-dconf load / < backup-misc/gnome_settings_backup.dconf
-```
-
-Structure
-
-This repo follows the standard GNU Stow directory structure.
-
-4. Obsidian Note
-
-Obsidian settings are stored in the backup-misc folder. You must manually copy the .obsidian folder into your Vault:
-
-```bash
-cp -r ~/dotfiles/backup-misc/.obsidian /path/to/your/obsidian/vault/
-```
+| Folder | Contents |
+|---|---|
+| `fastfetch`, `kitty`, `spicetify`, `starship`, `vencord`, `zsh`, `systemd` | Config files, linked into place with GNU Stow |
+| `ui` | The Colloid theme and icons |
+| `backup` | Written by `backup.sh`, do not edit |
+| `backup-misc` | Obsidian settings |

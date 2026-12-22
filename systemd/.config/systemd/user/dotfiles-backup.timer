@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly backup of the desktop setup
+
+[Timer]
+OnCalendar=Sun 20:00
+# Catches up after login if the computer was off
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

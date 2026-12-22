@@ -1,0 +1,7 @@
+[Unit]
+Description=Back up the desktop setup to the dotfiles repository
+
+[Service]
+Type=oneshot
+ExecStart=%h/dotfiles/backup.sh
+Nice=10
