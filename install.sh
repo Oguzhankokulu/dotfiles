@@ -131,6 +131,11 @@ step_timer() {
     say 'Turning on the weekly backup'
     mkdir -p ~/.config/systemd/user
     stow systemd || problem 'could not link the backup timer'
+    # A fresh system has no name for commits yet
+    if ! git config user.email > /dev/null; then
+        git config user.name "$(git log -1 --format=%an)"
+        git config user.email "$(git log -1 --format=%ae)"
+    fi
     systemctl --user daemon-reload
     systemctl --user enable --now dotfiles-backup.timer || problem 'could not start the backup timer'
 }

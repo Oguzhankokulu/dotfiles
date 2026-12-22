@@ -8,5 +8,7 @@
 
 # Rebuilt by Vencord itself
 vencord/.config/Vencord/dist/
+# Source code of a theme, the theme itself is saved
+vencord/.config/Vencord/themes/system24/
 
 __pycache__/
