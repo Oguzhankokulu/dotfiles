@@ -5,3 +5,8 @@
 .gnupg
 .env
 .zsh_secrets
+
+# Rebuilt by Vencord itself
+vencord/.config/Vencord/dist/
+
+__pycache__/
