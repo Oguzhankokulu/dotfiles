@@ -1,0 +1,8 @@
+code --classic
+firefox
+firmware-updater
+gnome-boxes
+gtk-theme-colloid
+icon-theme-colloid
+postman
+snap-store

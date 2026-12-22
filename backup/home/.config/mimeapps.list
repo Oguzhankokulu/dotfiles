@@ -1,0 +1,19 @@
+[Default Applications]
+text/x-python=pycharm-professional_pycharm-professional.desktop
+text/x-verilog=code_code.desktop
+text/x-c++src=code_code.desktop
+image/x-sony-arw=rawtherapee.desktop
+text/html=Local.desktop
+x-scheme-handler/obsidian=obsidian.desktop
+x-scheme-handler/flywheel-local=Local.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/codex=chatgpt.desktop
+text/markdown=code_code.desktop
+
+[Added Associations]
+text/x-python=pycharm-professional_pycharm-professional.desktop;
+text/x-verilog=code_code.desktop;
+text/x-c++src=code_code.desktop;
+image/x-sony-arw=rawtherapee.desktop;
+image/tiff=rawtherapee.desktop;
+text/markdown=code_code.desktop;

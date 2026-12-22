@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Exec=@HOME@/set-touchpad-scroll-sensitivity.sh
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+Name[en_US]=Touchpad Sensitivity Script
+Name=Touchpad Sensitivity Script
+Comment[en_US]=Sets custom touchpad scroll speed at login.
+Comment=Sets custom touchpad scroll speed at login.
