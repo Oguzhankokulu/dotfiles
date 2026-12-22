@@ -80,13 +80,6 @@ export PATH="$HOME/.pyenv/bin:$PATH"
 eval "$(pyenv init -)"
 eval "$(pyenv virtualenv-init -)"
 
-# --- VS Code tunnel ---
-alias tunnel-on='systemctl --user start code-tunnel && echo "https://vscode.dev/tunnel/$CODE_TUNNEL_NAME"'
-alias tunnel-off='systemctl --user stop code-tunnel'
-alias tunnel-auto-on='systemctl --user enable code-tunnel'
-alias tunnel-auto-off='systemctl --user disable code-tunnel'
-alias tunnel-status='systemctl --user status code-tunnel --no-pager'
-
 # --- tmux ---
 alias tm='tmux new -A -s'      # tm crossbar  → create or attach
 alias tl='tmux ls'
